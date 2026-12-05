@@ -1,0 +1,41 @@
+# Example repo-scan configuration. Copy to <your-repo>/.repo-scan.toml and edit.
+# Every value below is made up. Replace them with your own.
+
+[scan]
+max_file_size = 1048576      # bytes; larger files are skipped
+respect_gitignore = true
+
+[allow]
+# Files/directories to skip entirely (globs; ** matches any depth).
+paths = ["tests/fixtures/**", "docs/sample-output.txt"]
+# Regexes matched against the *matched value*; a hit drops that finding (known false positives).
+patterns = ["^FAKE_[A-Z0-9_]+$"]
+# Exact matched values to ignore.
+values = ["not-a-real-secret-value"]
+# Switch whole built-in rules off (see the README for rule names).
+rules = []
+# Email domains that are fine to publish (example.com/.org/.net are always allowed).
+email_domains = ["acme-widgets.test"]
+# Precise exceptions: a path glob, optionally limited to a rule and/or line number.
+[[allow.findings]]
+path = "docs/networking.md"
+rule = "private-ip"
+
+[deny]
+# Terms that must never appear in the published repo (case-insensitive, whole-word).
+terms = ["Jane Q. Example", "Project Bluebird", "acme-widgets-internal"]
+# Regexes for anything pattern-shaped, e.g. internal ticket IDs or hostnames.
+patterns = ['ACME-\d{4,}', 'bluebird\.corp\.test']
+
+[gitleaks]
+# Optional path to a gitleaks config you trust. Relative paths are resolved against
+# the scanned directory. If omitted, repo-scan uses its bundled default (gitleaks
+# built-in rules via [extend] useDefault = true). The scanned tree's own
+# .gitleaks.toml is never auto-loaded, and GITLEAKS_CONFIG is ignored.
+# config = "trusted-gitleaks.toml"
+
+[grok]
+# Only used with --grok-review and XAI_API_KEY set. Overridden by --grok-model / REPO_SCAN_GROK_MODEL.
+model = "grok-4.7"
+max_findings = 50
+timeout = 60

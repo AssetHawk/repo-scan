@@ -1,0 +1,13 @@
+# Default gitleaks config shipped with repo-scan.
+# repo-scan always passes this file (or a user-supplied override) with --config so
+# a scanned tree's own .gitleaks.toml / gitleaks.toml cannot weaken the scan, and
+# so GITLEAKS_CONFIG / GITLEAKS_CONFIG_TOML cannot override it either.
+#
+# useDefault pulls in the rule set built into the user's gitleaks binary.
+# Do not set extend.path here: that would load a file from disk or, in some
+# gitleaks versions, a URL.
+
+title = "repo-scan default gitleaks config"
+
+[extend]
+useDefault = true
